@@ -16,7 +16,7 @@ Then open the CS2 console, press Ctrl+V and Enter.
 
 You only do this once.
 
-1. [Download faceit-demo-placer.zip](https://github.com/sametkiziltas/faceit-demo-placer/releases/latest/download/faceit-demo-placer.zip).
+1. [Download faceit-demo-placer.zip](https://github.com/sametkiziltas/faceit-demo-placer/raw/main/docs/faceit-demo-placer.zip).
 2. Right-click the zip, choose **Extract All**, then open the extracted folder.
 3. Double-click `install.bat`. If Windows shows "Windows protected your PC", that is because the file isn't signed. If you trust it, choose **More info → Run anyway**. Wait for the green "Helper installed." message.
 4. In Chrome, open `chrome://extensions`.

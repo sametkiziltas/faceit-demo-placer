@@ -16,7 +16,7 @@ Sonra CS2 konsolunu açıp Ctrl+V ve Enter'a basman yeterli.
 
 Bunu yalnızca bir kez yaparsın.
 
-1. [faceit-demo-placer.zip dosyasını indir](https://github.com/sametkiziltas/faceit-demo-placer/releases/latest/download/faceit-demo-placer.zip).
+1. [faceit-demo-placer.zip dosyasını indir](https://github.com/sametkiziltas/faceit-demo-placer/raw/main/docs/faceit-demo-placer.zip).
 2. Zip'e sağ tıkla, **Tümünü Ayıkla**'yı seç ve çıkan klasörü aç.
 3. `install.bat` dosyasına çift tıkla. "Windows kişisel bilgisayarınızı korudu" uyarısı çıkarsa nedeni dosyanın imzalı olmamasıdır. Güveniyorsan **Ek bilgi → Yine de çalıştır**'a bas. Yeşil "Yardımcı kuruldu." yazısını bekle.
 4. Chrome'da `chrome://extensions` sayfasını aç.

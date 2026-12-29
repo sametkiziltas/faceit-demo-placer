@@ -33,6 +33,8 @@ You only do this once.
 
 To skip the click in step 3, turn on **Open CS2 as soon as a demo is ready** in the popup. Leave it off if you download demos while playing.
 
+Already have a demo? Click the extension icon. Demos Chrome downloaded earlier are listed there, and **Add a demo file** opens any `.dem`, `.dem.zst` or `.dem.gz` on your computer.
+
 ## Good to know
 
 - Unpacked demos are often over 300 MB. Delete old ones from `Downloads\FACEIT` when you're done.

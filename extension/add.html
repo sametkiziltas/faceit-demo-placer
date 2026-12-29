@@ -1,0 +1,19 @@
+<!doctype html>
+<html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="icon" href="icon.png"><title></title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 17px/1.6 system-ui, sans-serif; max-width: 620px; margin: 12vh auto; padding: 0 24px; }
+  h1 { font-size: 1.8rem; line-height: 1.2; }
+  #drop { display: block; padding: 44px 24px; border: 2px dashed #8889; border-radius: 12px; text-align: center; cursor: pointer; }
+  #drop.over, #drop:focus-within { border-color: #ff7a1a; }
+  #drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #file { display: block; font-weight: 600; overflow-wrap: anywhere; }
+  button { font: inherit; padding: 9px 16px; cursor: pointer; }
+</style>
+<h1 id="h"></h1>
+<label id="drop"><input type="file" id="pick" accept=".dem,.zst,.gz"><span id="text"></span><span id="file"></span></label>
+<p id="status" role="status"></p>
+<button id="watch" hidden></button>
+<script src="add.js"></script>
+</html>

@@ -11,6 +11,11 @@ function demoId(item) {
   return null;
 }
 
+function fileId(path) {
+  const name = path.split(/[\\/]/).pop();
+  return demoId({ filename: name }) ?? (name.replace(/\.dem(\.zst|\.gz)?$/i, "").replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 60) || "demo");
+}
+
 // ---- Job list. Writes are queued so demos running together do not overwrite each other. ----
 let queue = Promise.resolve();
 function updateJob(id, patch) {
@@ -51,7 +56,8 @@ async function start(id, url, originalId) {
   if (active.has(id)) return;
   active.add(id);
   const origin = `${new URL(url).origin}/*`;
-  if (!(await chrome.permissions.contains({ origins: [origin] }))) {
+  // blob: addresses come from add.html, for a file the user picked.
+  if (!url.startsWith("blob:") && !(await chrome.permissions.contains({ origins: [origin] }))) {
     active.delete(id);
     await updateJob(id, { state: "permission", origin, url, time: Date.now() });
     badge("!", "#b26a00");
@@ -170,12 +176,23 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
     failed: () => fail(msg.id, msg.code, msg.detail),
     // from popup.js
     watch: () => watch(msg.id),
+    // from add.js
+    add: () => start(fileId(msg.name), msg.url, null),
+    // An already unpacked .dem from Chrome's download list can be played where it is.
+    adopt: async () => {
+      const [item] = await chrome.downloads.search({ id: msg.id });
+      if (!item) return;
+      const id = fileId(item.filename);
+      await updateJob(id, { state: "ok", downloadId: item.id, command: `playdemo "${item.filename}"`, url: null, time: Date.now() });
+      await watch(id);
+    },
     retry: async () => {
       const job = await findJob((j) => j.id === msg.id);
       active.delete(msg.id);
       if (job?.url) await start(job.id, job.url, null);
     },
   };
-  Promise.resolve(actions[msg.action]?.()).finally(() => reply({}));
+  const id = msg.action === "add" ? fileId(msg.name) : msg.id;
+  Promise.resolve(actions[msg.action]?.()).finally(() => reply({ id }));
   return true;
 });

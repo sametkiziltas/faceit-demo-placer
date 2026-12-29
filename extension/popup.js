@@ -7,6 +7,9 @@ $("title").textContent = t("name");
 $("autoText").textContent = t("autoLaunch");
 $("support").textContent = `☕ ${t("support")}`;
 $("folder").textContent = t("showFolder");
+$("add").textContent = t("addFile");
+$("add").onclick = () => chrome.tabs.create({ url: "add.html" });
+$("oldTitle").textContent = t("earlier");
 
 function el(tag, text, cls) {
   const n = document.createElement(tag);
@@ -24,9 +27,33 @@ async function render() {
   const { jobs = [], autoLaunch = false } = await chrome.storage.local.get(["jobs", "autoLaunch"]);
   $("auto").checked = autoLaunch;
   $("list").replaceChildren(...(jobs.length ? jobs.map(row) : [el("li", t("empty"))]));
+  await renderEarlier(jobs);
   const last = jobs.find((j) => j.state === "ok" && j.downloadId);
   $("folder").hidden = !last;
   $("folder").onclick = () => chrome.downloads.show(last.downloadId);
+}
+
+// Demos that Chrome downloaded before, or that this extension did not handle.
+async function renderEarlier(jobs) {
+  const items = await chrome.downloads.search({ filenameRegex: "\\.dem(\\.zst|\\.gz)?$", state: "complete", orderBy: ["-startTime"], limit: 50 });
+  const known = new Set(jobs.map((j) => j.command));
+  const paths = new Set();
+  const rows = [];
+  for (const item of items) {
+    if (!item.exists || paths.has(item.filename) || known.has(`playdemo "${item.filename}"`)) continue;
+    paths.add(item.filename);
+    const file = item.filename.split(/[\\/]/).pop();
+    const li = document.createElement("li");
+    const info = document.createElement("div");
+    info.append(el("strong", file), el("small", new Date(item.startTime).toLocaleString([], { dateStyle: "short", timeStyle: "short" })));
+    li.append(info, /\.dem$/i.test(file)
+      ? button(t("watch"), () => tell("adopt", item.id))
+      : button(t("prepare"), () => chrome.tabs.create({ url: `add.html?file=${encodeURIComponent(file)}` })));
+    rows.push(li);
+    if (rows.length === 8) break;
+  }
+  $("oldTitle").hidden = !rows.length;
+  $("old").replaceChildren(...rows);
 }
 
 function row(j) {

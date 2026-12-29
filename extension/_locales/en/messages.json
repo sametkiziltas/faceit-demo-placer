@@ -102,5 +102,20 @@
   },
   "err_save_failed": {
     "message": "The demo couldn't be saved to your Downloads folder."
+  },
+  "addFile": {
+    "message": "Add a demo file"
+  },
+  "earlier": {
+    "message": "Downloaded earlier"
+  },
+  "prepare": {
+    "message": "Prepare"
+  },
+  "addTitle": {
+    "message": "Add a demo"
+  },
+  "addText": {
+    "message": "Drop a .dem, .dem.zst or .dem.gz file here, or click to choose one."
   }
 }

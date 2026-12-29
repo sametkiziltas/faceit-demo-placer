@@ -102,5 +102,20 @@
   },
   "err_save_failed": {
     "message": "Demo İndirilenler klasörüne kaydedilemedi."
+  },
+  "addFile": {
+    "message": "Demo dosyası ekle"
+  },
+  "earlier": {
+    "message": "Daha önce indirilenler"
+  },
+  "prepare": {
+    "message": "Hazırla"
+  },
+  "addTitle": {
+    "message": "Demo ekle"
+  },
+  "addText": {
+    "message": ".dem, .dem.zst veya .dem.gz dosyasını buraya sürükle ya da seçmek için tıkla."
   }
 }

@@ -33,6 +33,8 @@ Bunu yalnızca bir kez yaparsın.
 
 3. adımdaki tıklamayı atlamak için eklenti penceresinde **Demo hazır olunca CS2'yi hemen aç** seçeneğini işaretle. Oynarken demo indiriyorsan kapalı bırak.
 
+Demo zaten bilgisayarında mı? Eklentinin simgesine tıkla. Chrome'la daha önce indirdiğin demolar orada listelenir. **Demo dosyası ekle** ile bilgisayarındaki herhangi bir `.dem`, `.dem.zst` veya `.dem.gz` dosyasını da açabilirsin.
+
 ## Bilmen gerekenler
 
 - Açılmış demolar çoğu zaman 300 MB'ı geçer. İşin bitince eskileri `İndirilenler\FACEIT` klasöründen sil.

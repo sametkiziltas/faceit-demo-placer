@@ -1,3 +1,1 @@
-*.bat -text
-*.ps1 -text
-*.exe binary
+* text=auto

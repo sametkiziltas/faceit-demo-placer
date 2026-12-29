@@ -3,24 +3,13 @@
     "message": "Demo Placer for FACEIT"
   },
   "description": {
-    "message": "Unpacks downloaded FACEIT demos, puts them in your CS2 folder and copies the playdemo command."
-  },
-  "checking": {
-    "message": "Checking the helper…"
-  },
-  "target": {
-    "message": "Demos go to: $DIR$",
-    "placeholders": {
-      "dir": {
-        "content": "$1"
-      }
-    }
+    "message": "Unpacks the FACEIT demos you download, copies the playdemo command and opens CS2."
   },
   "empty": {
     "message": "No demos yet. Download one from FACEIT."
   },
   "working": {
-    "message": "Unpacking…"
+    "message": "Preparing…"
   },
   "copy": {
     "message": "Copy"
@@ -28,11 +17,20 @@
   "copied": {
     "message": "Copied"
   },
+  "watch": {
+    "message": "Watch"
+  },
   "retry": {
     "message": "Try again"
   },
-  "deleteOriginal": {
-    "message": "Delete the download after placing it"
+  "allow": {
+    "message": "Allow"
+  },
+  "autoLaunch": {
+    "message": "Open CS2 as soon as a demo is ready"
+  },
+  "showFolder": {
+    "message": "Show demo folder"
   },
   "support": {
     "message": "Buy me a coffee"
@@ -41,46 +39,68 @@
     "message": "Demo ready"
   },
   "failTitle": {
-    "message": "Demo couldn't be placed"
+    "message": "Demo couldn't be prepared"
   },
   "readyCopied": {
-    "message": "Command copied. Paste it into the CS2 console with Ctrl+V: $CMD$",
-    "placeholders": {
-      "cmd": {
-        "content": "$1"
-      }
-    }
+    "message": "Command copied. Press Ctrl+V and Enter in the CS2 console."
   },
   "readyType": {
-    "message": "Type this in the CS2 console: $CMD$",
+    "message": "Click the extension icon to copy the command."
+  },
+  "watchNow": {
+    "message": "Watch now"
+  },
+  "permissionTitle": {
+    "message": "One more permission needed"
+  },
+  "permissionText": {
+    "message": "Click the extension icon, then Allow."
+  },
+  "permissionNeeded": {
+    "message": "Allow reading demos from $HOST$",
     "placeholders": {
-      "cmd": {
+      "host": {
         "content": "$1"
       }
     }
   },
-  "warn_delete_failed": {
-    "message": "The downloaded file couldn't be deleted."
+  "launchTitle": {
+    "message": "Opening CS2"
   },
-  "err_no_helper": {
-    "message": "The helper isn't installed. Run install.bat."
+  "launchStep1": {
+    "message": "If Chrome asks, choose “Open Steam”."
   },
-  "err_helper_crashed": {
-    "message": "The helper closed unexpectedly. Run install.bat again."
+  "launchStep2": {
+    "message": "In the CS2 main menu, open the console (usually the key below Esc)."
   },
-  "err_not_demo": {
-    "message": "This isn't a demo file."
+  "launchStep3": {
+    "message": "Press Ctrl+V, then Enter. The command is already copied:"
   },
-  "err_file_missing": {
-    "message": "The downloaded file is gone. It may have been moved or deleted."
+  "launchHint": {
+    "message": "Console not opening? Turn on Settings → Game → Enable Developer Console."
   },
-  "err_cs2_missing": {
-    "message": "The CS2 folder wasn't found. Run install.bat again."
+  "copyCommand": {
+    "message": "Copy command"
+  },
+  "openCs2": {
+    "message": "Open CS2"
+  },
+  "err_network": {
+    "message": "The demo couldn't be downloaded. Check your connection and try again."
+  },
+  "err_expired": {
+    "message": "The download link has expired. Download the demo from FACEIT again."
   },
   "err_corrupt": {
-    "message": "The file couldn't be unpacked. The download may be incomplete, so try downloading it again."
+    "message": "The demo couldn't be unpacked. Try downloading it again."
   },
   "err_not_cs2": {
-    "message": "The file doesn't contain a valid CS2 demo."
+    "message": "The file isn't a CS2 demo."
+  },
+  "err_disk_full": {
+    "message": "Not enough disk space. Free some up and try again."
+  },
+  "err_save_failed": {
+    "message": "The demo couldn't be saved to your Downloads folder."
   }
 }

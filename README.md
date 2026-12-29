@@ -2,51 +2,46 @@
 
 [Türkçe](README.tr.md) · [Website](https://sametkiziltas.github.io/faceit-demo-placer/)
 
-A Chrome extension for Windows. Download a CS2 demo from FACEIT and it:
+A Chrome extension for watching FACEIT demos in CS2. Download a demo and it:
 
 1. unpacks the file (`.dem.zst`, `.dem.gz` or plain `.dem`),
-2. puts it in your CS2 folder (`game\csgo`) under a short name,
-3. copies the `playdemo` command.
+2. saves it to `Downloads\FACEIT` under a short name,
+3. copies the `playdemo` command,
+4. opens CS2 when you click **Watch now**.
 
-Then open the CS2 console, press Ctrl+V and Enter.
+Then press Ctrl+V and Enter in the CS2 console. There is no separate program to install.
 
-<img src="docs/popup-en.png" width="340" alt="Extension popup with a list of placed demos and a Copy button for each">
+<img src="docs/popup-en.png" width="340" alt="Extension popup listing demos, each with Copy and Watch buttons">
 
 ## Install
 
 You only do this once.
 
 1. [Download faceit-demo-placer.zip](https://github.com/sametkiziltas/faceit-demo-placer/raw/main/docs/faceit-demo-placer.zip).
-2. Right-click the zip, choose **Extract All**, then open the extracted folder.
-3. Double-click `install.bat`. If Windows shows "Windows protected your PC", that is because the file isn't signed. If you trust it, choose **More info → Run anyway**. Wait for the green "Helper installed." message.
-4. In Chrome, open `chrome://extensions`.
-5. Turn on **Developer mode** in the top right corner.
-6. Click **Load unpacked**, press Ctrl+V in the folder box and click **Select Folder**. The installer has already copied the path. If it's gone, use `%LOCALAPPDATA%\FaceitDemo\extension`.
-7. Click the extension's icon. "Demos go to: …" with your CS2 folder means it's ready.
+2. Right-click the zip and choose **Extract All**. Keep the extracted folder somewhere permanent, such as Documents: Chrome runs the extension from it.
+3. In Chrome, open `chrome://extensions`.
+4. Turn on **Developer mode** in the top right corner.
+5. Click **Load unpacked** and choose the `extension` folder inside the folder you extracted.
+6. Click the puzzle icon next to the address bar and pin the extension.
 
 ## Watch a demo
 
-1. In CS2, turn on **Settings → Game → Enable Developer Console**.
-2. On the FACEIT match page, click **Watch Demo** and wait for the "Demo ready" notification.
-3. Open the CS2 console, press Ctrl+V and Enter.
+1. Once only: in CS2, turn on **Settings → Game → Enable Developer Console**.
+2. On the FACEIT match page, click **Watch Demo**. The first time, the extension may ask for permission to read demos: click its icon, then **Allow**.
+3. When "Demo ready" appears, click **Watch now**. CS2 opens.
+4. In the main menu, open the console, press Ctrl+V and Enter.
 
-Edge and Brave are set up by the same installer, but haven't been tested.
+To skip the click in step 3, turn on **Open CS2 as soon as a demo is ready** in the popup. Leave it off if you download demos while playing.
 
 ## Good to know
 
-- The downloaded file is deleted once the demo is in place. You can turn this off in the popup.
+- Unpacked demos are often over 300 MB. Delete old ones from `Downloads\FACEIT` when you're done.
 - The copied command replaces whatever was on your clipboard.
-- `1-640d15fa-…-1-1.dem.zst` becomes `faceit_640d15fa.dem`. Later maps of a series get `_m2`, `_m3`.
-- The extension and helper send no data anywhere.
+- The extension sends no data anywhere. [Privacy](https://sametkiziltas.github.io/faceit-demo-placer/privacy/)
 
-## Why is there an installer?
+## Moving from version 1
 
-Extensions can't write outside the Downloads folder. A small PowerShell helper (`host/host.ps1`) does the unpacking and moving. It is installed in `%LOCALAPPDATA%\FaceitDemo`, needs no admin rights and runs only when the extension calls it.
-
-## Update and uninstall
-
-To update, run the new `install.bat`, then press the reload icon on the extension's card.
-To uninstall, run `uninstall.bat` and remove the extension. Your demos stay.
+Version 1 used `install.bat`, which Smart App Control in Windows blocks. Version 2 doesn't need it. If you had it running, run its `uninstall.bat` and remove the old extension before you load the new one.
 
 ## Support
 
@@ -54,6 +49,6 @@ If it saves you some time, you can [buy me a coffee](https://buymeacoffee.com/sa
 
 ## License
 
-[MIT](LICENSE). Includes the official `zstd.exe` 1.5.7 from [facebook/zstd](https://github.com/facebook/zstd/releases/tag/v1.5.7) under its [BSD license](host/zstd-LICENSE.txt).
+[MIT](LICENSE). Uses [fzstd](https://github.com/101arrowz/fzstd) under its [MIT license](extension/vendor/fzstd-LICENSE.txt).
 
 This is an unofficial project, not affiliated with FACEIT or Valve.

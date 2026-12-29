@@ -1,98 +1,181 @@
-const HOST = "com.faceit_demo.yerlestirici";
-const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-const DEMO_EXT = /\.dem(\.zst|\.gz)?$/i;
 // Example: 1-640d15fa-472f-4a1d-90a8-28373230d3ff-1-1.dem.zst
-const FACEIT_NAME = new RegExp(`^\\d+-${UUID}-\\d+-\\d+.*\\.dem(\\.zst|\\.gz)?$`, "i");
-
-function isFaceitDemo(item) {
-  const name = item.filename.split(/[\\/]/).pop();
-  if (!DEMO_EXT.test(name)) return false;
-  if (FACEIT_NAME.test(name)) return true;
-  return [item.url, item.finalUrl, item.referrer].some((u) => {
-    try { return new URL(u).hostname.includes("faceit"); } catch { return false; }
-  });
-}
-
-// Serialise writes so demos finishing together do not overwrite each other.
-let queue = Promise.resolve();
-function save(entry) {
-  queue = queue.then(async () => {
-    const { demos = [] } = await chrome.storage.local.get("demos");
-    const rest = demos.filter((d) => d.path !== entry.path);
-    await chrome.storage.local.set({ demos: [entry, ...rest].slice(0, 15) });
-  });
-  return queue;
-}
-
+const DEMO = /\d+-([0-9a-f]{8})-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-(\d+)-\d+[^/\\?]*\.dem(?:\.zst|\.gz)?(?=$|[?#])/i;
+const FOLDER = "FACEIT";
 const t = (key, arg) => chrome.i18n.getMessage(key, arg);
-const errorText = (r) => t(`err_${r.code}`) || r.detail || r.code;
 
-async function callHelper(msg) {
+function demoId(item) {
+  for (const s of [item.url, item.finalUrl, item.filename]) {
+    const m = s && DEMO.exec(s);
+    if (m) return `faceit_${m[1].toLowerCase()}${Number(m[2]) > 1 ? `_m${m[2]}` : ""}`;
+  }
+  return null;
+}
+
+// ---- Job list. Writes are queued so demos running together do not overwrite each other. ----
+let queue = Promise.resolve();
+function updateJob(id, patch) {
+  const run = queue.then(async () => {
+    const { jobs = [] } = await chrome.storage.local.get("jobs");
+    const job = { ...jobs.find((j) => j.id === id), ...patch, id };
+    await chrome.storage.local.set({ jobs: [job, ...jobs.filter((j) => j.id !== id)].slice(0, 15) });
+    return job;
+  });
+  queue = run.catch(() => {});
+  return run;
+}
+async function findJob(test) {
+  const { jobs = [] } = await chrome.storage.local.get("jobs");
+  return jobs.find(test);
+}
+
+// ---- Offscreen page: unpacks demos and reaches the clipboard, which a service worker cannot do. ----
+let opening = null;
+async function ensureWorker() {
+  if (await chrome.offscreen.hasDocument()) return;
+  opening ??= chrome.offscreen.createDocument({
+    url: "worker.html",
+    reasons: ["BLOBS", "CLIPBOARD"],
+    justification: "Unpack the demo and copy the playdemo command",
+  }).finally(() => { opening = null; });
+  await opening;
+}
+async function toWorker(msg) {
+  await ensureWorker();
+  return chrome.runtime.sendMessage({ to: "worker", ...msg });
+}
+const copy = (text) => toWorker({ action: "copy", text }).then((r) => r?.ok === true, () => false);
+
+// ---- Flow ----
+const active = new Set();
+async function start(id, url, originalId) {
+  if (active.has(id)) return;
+  active.add(id);
+  const origin = `${new URL(url).origin}/*`;
+  if (!(await chrome.permissions.contains({ origins: [origin] }))) {
+    active.delete(id);
+    await updateJob(id, { state: "permission", origin, url, time: Date.now() });
+    badge("!", "#b26a00");
+    notify(id, t("permissionTitle"), t("permissionText"));
+    return;
+  }
+  await updateJob(id, { state: "working", url, originalId, percent: 0, error: null, time: Date.now() });
+  // Hold Chrome's own download until we know that we can read the file ourselves.
+  if (originalId) await chrome.downloads.pause(originalId).catch(() => {});
   try {
-    return await chrome.runtime.sendNativeMessage(HOST, msg);
+    await toWorker({ action: "unpack", id, url });
   } catch (e) {
-    if (/not found|forbidden/i.test(e.message)) return { ok: false, code: "no_helper" };
-    if (/exited|communicating/i.test(e.message)) return { ok: false, code: "helper_crashed" };
-    return { ok: false, code: "unexpected", detail: e.message };
+    await fail(id, "unexpected", e.message);
   }
 }
 
-// Only one offscreen document can exist at a time, so copies are queued.
-let copying = Promise.resolve();
-function copyText(text) {
-  const run = async () => {
-    try {
-      await chrome.offscreen.createDocument({
-        url: "clipboard.html", reasons: ["CLIPBOARD"], justification: "Copy the playdemo command",
-      });
-      return (await chrome.runtime.sendMessage({ action: "copy", text }))?.ok === true;
-    } catch {
-      return false;
-    } finally {
-      await chrome.offscreen.closeDocument().catch(() => {});
-    }
-  };
-  copying = copying.then(run);
-  return copying;
+async function fail(id, code, detail) {
+  active.delete(id);
+  const job = await updateJob(id, { state: "error", error: t(`err_${code}`) || detail || code });
+  if (job.originalId) await chrome.downloads.resume(job.originalId).catch(() => {});
+  badge("!", "#c0392b");
+  notify(id, t("failTitle"), job.error);
 }
 
-async function processDemo(path) {
-  const entry = { path, file: path.split(/[\\/]/).pop(), time: Date.now() };
-  await save({ ...entry, state: "working" });
-  const { deleteOriginal = true } = await chrome.storage.local.get("deleteOriginal");
-  const result = await callHelper({ action: "place", path, deleteOriginal });
-  if (result.ok) {
-    const command = `playdemo ${result.name}`;
-    await save({ ...entry, state: "ok", command, warning: result.warning && t(`warn_${result.warning}`) });
-    chrome.action.setBadgeBackgroundColor({ color: "#1f8a4c" });
-    chrome.action.setBadgeText({ text: "✓" });
-    const copied = await copyText(command);
-    notify(t("readyTitle"), t(copied ? "readyCopied" : "readyType", command));
-  } else {
-    await save({ ...entry, state: "error", error: errorText(result) });
-    chrome.action.setBadgeBackgroundColor({ color: "#c0392b" });
-    chrome.action.setBadgeText({ text: "!" });
-    notify(t("failTitle"), errorText(result));
+async function dropOriginal(id) {
+  const job = await findJob((j) => j.id === id);
+  if (!job?.originalId) return;
+  const [item] = await chrome.downloads.search({ id: job.originalId });
+  if (item?.state === "in_progress") {
+    await chrome.downloads.cancel(item.id).catch(() => {});
+    await chrome.downloads.erase({ id: item.id }).catch(() => {});
+  }
+  await updateJob(id, { originalId: null });
+}
+
+async function saveDemo(id, blobUrl) {
+  try {
+    const downloadId = await chrome.downloads.download({
+      url: blobUrl, filename: `${FOLDER}/${id}.dem`, conflictAction: "overwrite", saveAs: false,
+    });
+    await updateJob(id, { downloadId, percent: 100 });
+    // A small file can finish before its id is stored.
+    const [item] = await chrome.downloads.search({ id: downloadId });
+    if (item && item.state !== "in_progress") await saved(item);
+  } catch (e) {
+    await toWorker({ action: "release", id });
+    await fail(id, "save_failed", e.message);
   }
 }
 
-function notify(title, message) {
-  chrome.notifications.create({ type: "basic", iconUrl: "icon.png", title, message });
+async function saved(item) {
+  const job = await findJob((j) => j.downloadId === item.id && j.state === "working");
+  if (!job || finishing.has(job.id)) return;
+  finishing.add(job.id);
+  try {
+    await toWorker({ action: "release", id: job.id });
+    if (item.state !== "complete") return await fail(job.id, "save_failed");
+    active.delete(job.id);
+    const command = `playdemo "${item.filename}"`;
+    await updateJob(job.id, { state: "ok", command, url: null, time: Date.now() });
+    const copied = await copy(command);
+    badge("✓", "#1f8a4c");
+    const { autoLaunch = false } = await chrome.storage.local.get("autoLaunch");
+    if (autoLaunch) await watch(job.id);
+    else notify(job.id, t("readyTitle"), t(copied ? "readyCopied" : "readyType"), [{ title: t("watchNow") }]);
+  } finally {
+    finishing.delete(job.id);
+  }
+}
+const finishing = new Set();
+
+// Copies the command again, then opens the page that starts CS2.
+async function watch(id) {
+  const job = await findJob((j) => j.id === id);
+  if (!job?.command) return;
+  await copy(job.command);
+  await chrome.tabs.create({ url: `launch.html?id=${encodeURIComponent(id)}` });
 }
 
+function badge(text, color) {
+  chrome.action.setBadgeBackgroundColor({ color });
+  chrome.action.setBadgeText({ text });
+}
+function notify(id, title, message, buttons = []) {
+  chrome.notifications.create(id, { type: "basic", iconUrl: "icon.png", title, message, buttons });
+}
+
+// ---- Events ----
+async function consider(item) {
+  const url = item.finalUrl || item.url;
+  if (!/^https?:/.test(url) || item.byExtensionId === chrome.runtime.id) return;
+  const id = demoId(item);
+  if (id) await start(id, url, item.id);
+}
+chrome.downloads.onCreated.addListener(consider);
 chrome.downloads.onChanged.addListener(async (delta) => {
-  if (delta.state?.current !== "complete") return;
+  if (!delta.state && !delta.filename) return;
   const [item] = await chrome.downloads.search({ id: delta.id });
-  if (item && isFaceitDemo(item)) await processDemo(item.filename);
+  if (!item) return;
+  if (item.byExtensionId === chrome.runtime.id) {
+    if (delta.state && item.state !== "in_progress") await saved(item);
+  } else if (delta.filename && !demoId({ url: item.url, finalUrl: item.finalUrl })) {
+    await consider(item); // the name was only known once the download started
+  }
 });
+chrome.notifications.onButtonClicked.addListener((id) => { chrome.notifications.clear(id); watch(id); });
+chrome.notifications.onClicked.addListener((id) => { chrome.notifications.clear(id); watch(id); });
 
 chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
-  if (msg.action === "retry") {
-    processDemo(msg.path).then(() => reply({}));
-    return true;
-  }
-  if (msg.action === "ping") {
-    callHelper({ action: "ping" }).then((r) => reply(r.ok ? r : { ok: false, error: errorText(r) }));
-    return true;
-  }
+  if (msg.to !== "background") return;
+  const actions = {
+    // from worker.js
+    reading: () => dropOriginal(msg.id),
+    progress: () => updateJob(msg.id, { percent: msg.percent }),
+    unpacked: () => saveDemo(msg.id, msg.blobUrl),
+    failed: () => fail(msg.id, msg.code, msg.detail),
+    // from popup.js
+    watch: () => watch(msg.id),
+    retry: async () => {
+      const job = await findJob((j) => j.id === msg.id);
+      active.delete(msg.id);
+      if (job?.url) await start(job.id, job.url, null);
+    },
+  };
+  Promise.resolve(actions[msg.action]?.()).finally(() => reply({}));
+  return true;
 });

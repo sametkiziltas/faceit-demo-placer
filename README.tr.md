@@ -2,51 +2,46 @@
 
 [English](README.md) · [Web sitesi](https://sametkiziltas.github.io/faceit-demo-placer/tr/)
 
-Windows için bir Chrome eklentisi. FACEIT'ten bir CS2 demosu indirdiğinde:
+FACEIT demolarını CS2'de izlemek için bir Chrome eklentisi. Bir demo indirdiğinde:
 
 1. dosyayı açar (`.dem.zst`, `.dem.gz` veya düz `.dem`),
-2. kısa bir adla CS2 klasörüne (`game\csgo`) koyar,
-3. `playdemo` komutunu panoya kopyalar.
+2. kısa bir adla `İndirilenler\FACEIT` klasörüne kaydeder,
+3. `playdemo` komutunu panoya kopyalar,
+4. **Şimdi izle**'ye basınca CS2'yi açar.
 
-Sonra CS2 konsolunu açıp Ctrl+V ve Enter'a basman yeterli.
+Sonra CS2 konsolunda Ctrl+V ve Enter'a basman yeterli. Ayrıca bir program kurmazsın.
 
-<img src="docs/popup-tr.png" width="340" alt="Yerleştirilen demoların listelendiği eklenti penceresi; her demonun yanında Kopyala düğmesi var">
+<img src="docs/popup-tr.png" width="340" alt="Demoların listelendiği eklenti penceresi; her demonun yanında Kopyala ve İzle düğmeleri var">
 
 ## Kurulum
 
 Bunu yalnızca bir kez yaparsın.
 
 1. [faceit-demo-placer.zip dosyasını indir](https://github.com/sametkiziltas/faceit-demo-placer/raw/main/docs/faceit-demo-placer.zip).
-2. Zip'e sağ tıkla, **Tümünü Ayıkla**'yı seç ve çıkan klasörü aç.
-3. `install.bat` dosyasına çift tıkla. "Windows kişisel bilgisayarınızı korudu" uyarısı çıkarsa nedeni dosyanın imzalı olmamasıdır. Güveniyorsan **Ek bilgi → Yine de çalıştır**'a bas. Yeşil "Yardımcı kuruldu." yazısını bekle.
-4. Chrome'da `chrome://extensions` sayfasını aç.
-5. Sağ üst köşeden **Geliştirici modu**nu aç.
-6. **Paketlenmemiş öğe yükle**'ye bas, klasör kutusunda Ctrl+V yap ve **Klasör Seç**'e tıkla. Yolu kurulum senin için kopyalamış olur. Panoda yoksa şunu kullan: `%LOCALAPPDATA%\FaceitDemo\extension`
-7. Eklentinin simgesine tıkla. "Hedef: …" yazısının yanında CS2 klasörünü görüyorsan hazır.
+2. Zip'e sağ tıkla ve **Tümünü Ayıkla**'yı seç. Çıkan klasörü Belgeler gibi kalıcı bir yerde tut, çünkü Chrome eklentiyi oradan çalıştırır.
+3. Chrome'da `chrome://extensions` sayfasını aç.
+4. Sağ üst köşeden **Geliştirici modu**nu aç.
+5. **Paketlenmemiş öğe yükle**'ye bas ve çıkardığın klasörün içindeki `extension` klasörünü seç.
+6. Adres çubuğunun yanındaki yapboz simgesine bas ve eklentiyi sabitle.
 
 ## Demo izleme
 
-1. CS2'de **Ayarlar → Oyun → Geliştirici Konsolunu Etkinleştir**'i aç.
-2. FACEIT maç sayfasında **Watch Demo**'ya bas ve "Demo hazır" bildirimini bekle.
-3. CS2 konsolunu aç, Ctrl+V yap ve Enter'a bas.
+1. Yalnızca bir kez: CS2'de **Ayarlar → Oyun → Geliştirici Konsolunu Etkinleştir**'i aç.
+2. FACEIT maç sayfasında **Watch Demo**'ya bas. Eklenti ilk seferde demoları okumak için izin isteyebilir: simgesine tıkla, sonra **İzin ver**'e bas.
+3. "Demo hazır" bildirimi gelince **Şimdi izle**'ye bas. CS2 açılır.
+4. Ana menüde konsolu aç, Ctrl+V yap ve Enter'a bas.
 
-Aynı kurulum Edge ve Brave için de ayar yapar, ama bu tarayıcılarda denenmedi.
+3. adımdaki tıklamayı atlamak için eklenti penceresinde **Demo hazır olunca CS2'yi hemen aç** seçeneğini işaretle. Oynarken demo indiriyorsan kapalı bırak.
 
 ## Bilmen gerekenler
 
-- Demo yerleşince indirilen dosya silinir. Bunu eklenti penceresinden kapatabilirsin.
+- Açılmış demolar çoğu zaman 300 MB'ı geçer. İşin bitince eskileri `İndirilenler\FACEIT` klasöründen sil.
 - Kopyalanan komut, o an panoda olanın yerine geçer.
-- `1-640d15fa-…-1-1.dem.zst` dosyası `faceit_640d15fa.dem` olur. Serinin sonraki haritaları `_m2`, `_m3` ekini alır.
-- Eklenti ve yardımcı hiçbir yere veri göndermez.
+- Eklenti hiçbir yere veri göndermez. [Gizlilik](https://sametkiziltas.github.io/faceit-demo-placer/tr/privacy/)
 
-## Neden ayrıca kurulum var?
+## 1. sürümden geçiş
 
-Eklentiler İndirilenler klasörünün dışına yazamaz. Dosyayı açıp taşıma işini küçük bir PowerShell yardımcısı (`host/host.ps1`) yapar. `%LOCALAPPDATA%\FaceitDemo` içine kurulur, yönetici izni istemez ve yalnızca eklenti çağırınca çalışır.
-
-## Güncelleme ve kaldırma
-
-Güncellemek için yeni `install.bat`'ı çalıştır, sonra eklenti kartındaki yenile simgesine bas.
-Kaldırmak için `uninstall.bat`'ı çalıştır ve eklentiyi sil. Demoların yerinde kalır.
+1. sürüm `install.bat` kullanıyordu ve Windows'un Smart App Control özelliği bunu engelliyor. 2. sürümde buna gerek yok. Eskisi sende çalışıyorduysa yenisini yüklemeden önce onun `uninstall.bat` dosyasını çalıştır ve eski eklentiyi kaldır.
 
 ## Destek
 
@@ -54,6 +49,6 @@ Kaldırmak için `uninstall.bat`'ı çalıştır ve eklentiyi sil. Demoların ye
 
 ## Lisans
 
-[MIT](LICENSE). [facebook/zstd](https://github.com/facebook/zstd/releases/tag/v1.5.7) projesinin resmi `zstd.exe` 1.5.7 dosyasını [BSD lisansıyla](host/zstd-LICENSE.txt) içerir.
+[MIT](LICENSE). [fzstd](https://github.com/101arrowz/fzstd) kütüphanesini [MIT lisansıyla](extension/vendor/fzstd-LICENSE.txt) kullanır.
 
 Resmi olmayan bir projedir; FACEIT veya Valve ile bağlantısı yoktur.

@@ -3,24 +3,13 @@
     "message": "FACEIT için Demo Yerleştirici"
   },
   "description": {
-    "message": "İnen FACEIT demosunu açar, CS2 klasörüne koyar ve playdemo komutunu kopyalar."
-  },
-  "checking": {
-    "message": "Yardımcı kontrol ediliyor…"
-  },
-  "target": {
-    "message": "Hedef: $DIR$",
-    "placeholders": {
-      "dir": {
-        "content": "$1"
-      }
-    }
+    "message": "İndirdiğin FACEIT demosunu açar, playdemo komutunu kopyalar ve CS2’yi başlatır."
   },
   "empty": {
     "message": "Henüz demo yok. FACEIT'ten bir demo indir."
   },
   "working": {
-    "message": "Açılıyor…"
+    "message": "Hazırlanıyor…"
   },
   "copy": {
     "message": "Kopyala"
@@ -28,11 +17,20 @@
   "copied": {
     "message": "Kopyalandı"
   },
+  "watch": {
+    "message": "İzle"
+  },
   "retry": {
     "message": "Tekrar dene"
   },
-  "deleteOriginal": {
-    "message": "Yerleştirince indirilen dosyayı sil"
+  "allow": {
+    "message": "İzin ver"
+  },
+  "autoLaunch": {
+    "message": "Demo hazır olunca CS2’yi hemen aç"
+  },
+  "showFolder": {
+    "message": "Demo klasörünü göster"
   },
   "support": {
     "message": "Bana bir kahve ısmarla"
@@ -41,46 +39,68 @@
     "message": "Demo hazır"
   },
   "failTitle": {
-    "message": "Demo yerleştirilemedi"
+    "message": "Demo hazırlanamadı"
   },
   "readyCopied": {
-    "message": "Komut kopyalandı. CS2 konsoluna Ctrl+V ile yapıştır: $CMD$",
-    "placeholders": {
-      "cmd": {
-        "content": "$1"
-      }
-    }
+    "message": "Komut kopyalandı. CS2 konsolunda Ctrl+V ve Enter’a bas."
   },
   "readyType": {
-    "message": "CS2 konsoluna yaz: $CMD$",
+    "message": "Komutu kopyalamak için eklentinin simgesine tıkla."
+  },
+  "watchNow": {
+    "message": "Şimdi izle"
+  },
+  "permissionTitle": {
+    "message": "Bir izin daha gerekiyor"
+  },
+  "permissionText": {
+    "message": "Eklentinin simgesine tıkla, sonra İzin ver’e bas."
+  },
+  "permissionNeeded": {
+    "message": "$HOST$ adresindeki demoları okumak için izin ver",
     "placeholders": {
-      "cmd": {
+      "host": {
         "content": "$1"
       }
     }
   },
-  "warn_delete_failed": {
-    "message": "İndirilen dosya silinemedi."
+  "launchTitle": {
+    "message": "CS2 açılıyor"
   },
-  "err_no_helper": {
-    "message": "Yardımcı kurulu değil. install.bat dosyasını çalıştır."
+  "launchStep1": {
+    "message": "Chrome sorarsa Steam’i açmasına izin ver."
   },
-  "err_helper_crashed": {
-    "message": "Yardımcı beklenmedik şekilde kapandı. install.bat dosyasını yeniden çalıştır."
+  "launchStep2": {
+    "message": "CS2 ana menüsünde konsolu aç (genelde Esc’in altındaki tuş)."
   },
-  "err_not_demo": {
-    "message": "Bu bir demo dosyası değil."
+  "launchStep3": {
+    "message": "Ctrl+V, sonra Enter’a bas. Komut kopyalandı bile:"
   },
-  "err_file_missing": {
-    "message": "İndirilen dosya bulunamadı. Silinmiş ya da taşınmış olabilir."
+  "launchHint": {
+    "message": "Konsol açılmıyor mu? Ayarlar → Oyun → Geliştirici Konsolunu Etkinleştir seçeneğini aç."
   },
-  "err_cs2_missing": {
-    "message": "CS2 klasörü bulunamadı. install.bat dosyasını yeniden çalıştır."
+  "copyCommand": {
+    "message": "Komutu kopyala"
+  },
+  "openCs2": {
+    "message": "CS2’yi aç"
+  },
+  "err_network": {
+    "message": "Demo indirilemedi. Bağlantını kontrol edip tekrar dene."
+  },
+  "err_expired": {
+    "message": "İndirme bağlantısının süresi dolmuş. Demoyu FACEIT’ten yeniden indir."
   },
   "err_corrupt": {
-    "message": "Arşiv açılamadı. İndirme yarım kalmış olabilir, demoyu yeniden indir."
+    "message": "Demo açılamadı. Yeniden indirmeyi dene."
   },
   "err_not_cs2": {
-    "message": "Dosyanın içinden geçerli bir CS2 demosu çıkmadı."
+    "message": "Bu dosya bir CS2 demosu değil."
+  },
+  "err_disk_full": {
+    "message": "Diskte yeterli yer yok. Yer açıp tekrar dene."
+  },
+  "err_save_failed": {
+    "message": "Demo İndirilenler klasörüne kaydedilemedi."
   }
 }

@@ -1,0 +1,25 @@
+<!doctype html>
+<html><meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#ddd, #3a3a3a); --dim: light-dark(#666, #a0a0a0); }
+  body { width: 340px; margin: 0; padding: 14px; font: 13px/1.45 system-ui, sans-serif; box-sizing: border-box; }
+  h1 { font-size: 14px; margin: 0 0 4px; }
+  #status { color: var(--dim); overflow-wrap: anywhere; }
+  .bad { color: light-dark(#b3261e, #ff8a80) !important; }
+  ul { list-style: none; margin: 12px 0; padding: 0; border-top: 1px solid var(--line); }
+  li { padding: 9px 0; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+  li div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  code { font: 12px ui-monospace, Consolas, monospace; }
+  small { display: block; color: var(--dim); }
+  button { font: inherit; padding: 4px 9px; cursor: pointer; }
+  #support { display: block; margin-top: 12px; padding: 8px; border-radius: 6px; text-align: center;
+    background: #ffdd00; color: #1b1b1b; font-weight: 600; text-decoration: none; }
+  #support:hover { background: #f2d100; }
+</style>
+<h1 id="title"></h1>
+<div id="status"></div>
+<ul id="list"></ul>
+<label><input type="checkbox" id="del"> <span id="delText"></span></label>
+<a id="support" target="_blank" rel="noopener" href="https://buymeacoffee.com/sametkiziltas"></a>
+<script src="popup.js"></script>
+</html>

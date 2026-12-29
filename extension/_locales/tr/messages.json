@@ -1,0 +1,86 @@
+{
+  "name": {
+    "message": "FACEIT için Demo Yerleştirici"
+  },
+  "description": {
+    "message": "İnen FACEIT demosunu açar, CS2 klasörüne koyar ve playdemo komutunu kopyalar."
+  },
+  "checking": {
+    "message": "Yardımcı kontrol ediliyor…"
+  },
+  "target": {
+    "message": "Hedef: $DIR$",
+    "placeholders": {
+      "dir": {
+        "content": "$1"
+      }
+    }
+  },
+  "empty": {
+    "message": "Henüz demo yok. FACEIT'ten bir demo indir."
+  },
+  "working": {
+    "message": "Açılıyor…"
+  },
+  "copy": {
+    "message": "Kopyala"
+  },
+  "copied": {
+    "message": "Kopyalandı"
+  },
+  "retry": {
+    "message": "Tekrar dene"
+  },
+  "deleteOriginal": {
+    "message": "Yerleştirince indirilen dosyayı sil"
+  },
+  "support": {
+    "message": "Bana bir kahve ısmarla"
+  },
+  "readyTitle": {
+    "message": "Demo hazır"
+  },
+  "failTitle": {
+    "message": "Demo yerleştirilemedi"
+  },
+  "readyCopied": {
+    "message": "Komut kopyalandı. CS2 konsoluna Ctrl+V ile yapıştır: $CMD$",
+    "placeholders": {
+      "cmd": {
+        "content": "$1"
+      }
+    }
+  },
+  "readyType": {
+    "message": "CS2 konsoluna yaz: $CMD$",
+    "placeholders": {
+      "cmd": {
+        "content": "$1"
+      }
+    }
+  },
+  "warn_delete_failed": {
+    "message": "İndirilen dosya silinemedi."
+  },
+  "err_no_helper": {
+    "message": "Yardımcı kurulu değil. install.bat dosyasını çalıştır."
+  },
+  "err_helper_crashed": {
+    "message": "Yardımcı beklenmedik şekilde kapandı. install.bat dosyasını yeniden çalıştır."
+  },
+  "err_not_demo": {
+    "message": "Bu bir demo dosyası değil."
+  },
+  "err_file_missing": {
+    "message": "İndirilen dosya bulunamadı. Silinmiş ya da taşınmış olabilir."
+  },
+  "err_cs2_missing": {
+    "message": "CS2 klasörü bulunamadı. install.bat dosyasını yeniden çalıştır."
+  },
+  "err_corrupt": {
+    "message": "Arşiv açılamadı. İndirme yarım kalmış olabilir, demoyu yeniden indir."
+  },
+  "err_not_cs2": {
+    "message": "Dosyanın içinden geçerli bir CS2 demosu çıkmadı."
+  }
+}

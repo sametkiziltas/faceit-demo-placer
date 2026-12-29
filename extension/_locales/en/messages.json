@@ -1,0 +1,86 @@
+{
+  "name": {
+    "message": "Demo Placer for FACEIT"
+  },
+  "description": {
+    "message": "Unpacks downloaded FACEIT demos, puts them in your CS2 folder and copies the playdemo command."
+  },
+  "checking": {
+    "message": "Checking the helper…"
+  },
+  "target": {
+    "message": "Demos go to: $DIR$",
+    "placeholders": {
+      "dir": {
+        "content": "$1"
+      }
+    }
+  },
+  "empty": {
+    "message": "No demos yet. Download one from FACEIT."
+  },
+  "working": {
+    "message": "Unpacking…"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "retry": {
+    "message": "Try again"
+  },
+  "deleteOriginal": {
+    "message": "Delete the download after placing it"
+  },
+  "support": {
+    "message": "Buy me a coffee"
+  },
+  "readyTitle": {
+    "message": "Demo ready"
+  },
+  "failTitle": {
+    "message": "Demo couldn't be placed"
+  },
+  "readyCopied": {
+    "message": "Command copied. Paste it into the CS2 console with Ctrl+V: $CMD$",
+    "placeholders": {
+      "cmd": {
+        "content": "$1"
+      }
+    }
+  },
+  "readyType": {
+    "message": "Type this in the CS2 console: $CMD$",
+    "placeholders": {
+      "cmd": {
+        "content": "$1"
+      }
+    }
+  },
+  "warn_delete_failed": {
+    "message": "The downloaded file couldn't be deleted."
+  },
+  "err_no_helper": {
+    "message": "The helper isn't installed. Run install.bat."
+  },
+  "err_helper_crashed": {
+    "message": "The helper closed unexpectedly. Run install.bat again."
+  },
+  "err_not_demo": {
+    "message": "This isn't a demo file."
+  },
+  "err_file_missing": {
+    "message": "The downloaded file is gone. It may have been moved or deleted."
+  },
+  "err_cs2_missing": {
+    "message": "The CS2 folder wasn't found. Run install.bat again."
+  },
+  "err_corrupt": {
+    "message": "The file couldn't be unpacked. The download may be incomplete, so try downloading it again."
+  },
+  "err_not_cs2": {
+    "message": "The file doesn't contain a valid CS2 demo."
+  }
+}

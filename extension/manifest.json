@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "version": "1.2.0",
+  "description": "__MSG_description__",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+FzgMXQkFH6MvjzyFbTKhUthv2O/xOUZjNlKc/vkPM+LmCDCSCW+8nJ+afnc2jpGeg84QBZeNOJsRobYsbKor/NlMWtSCrA+84mGOtB/b5loNr7uvwbdjFQA6qfnmHB8V/rQZ3llUPS2eGqthGXPGNa+JRRQzkbMhfbEexlz3GgcJCqU2hQr1ogNLbc9Blbn3ly7HzniMyWfMeesRG8Lr64Dozdqbd+9r6c6GgPFiRkDLO5iAhqzzj5O0e2QJ8P60EJBbqMv9KQGPzD2qALoYtQZ8M3kTWczEt/w+JK6amhjDJYI8oWC0GGqEQ1wm+6iy1InN5QcutaenW+ThhAZQIDAQAB",
+  "permissions": [
+    "clipboardWrite",
+    "downloads",
+    "nativeMessaging",
+    "notifications",
+    "offscreen",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "default_locale": "en",
+  "homepage_url": "https://github.com/sametkiziltas/faceit-demo-placer"
+}
